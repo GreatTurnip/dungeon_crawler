@@ -43,3 +43,28 @@ class Player(Character):
             self.inventory.remove_item(item=item)
         else:
             print("item not found!")
+            
+    def explore(self, dungeon, room_name):
+        dungeon.enter_room(room_name)
+        
+        room = dungeon.current_room
+        
+        if room.items:
+            for item in room.items:
+                self.use_item(item)
+                
+            room.items.clear()
+            
+    def fight_monsters(self, room):
+        for monster in room.monsters:
+            while monster.is_alive() and self.is_alive():
+                self.attack(monster)
+                
+                if monster.is_alive():
+                    monster.attack(self)
+            
+            if not self.is_alive():
+                print("you died")
+                return
+            
+            self.defeat_monster(monster=monster)
